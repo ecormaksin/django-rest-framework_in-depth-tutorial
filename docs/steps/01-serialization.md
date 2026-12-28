@@ -89,14 +89,16 @@ class Snippet(models.Model):
 
 ```bash
 python manage.py check
-python manage.py migrate snippets
+python manage.py migrate
 ```
+
+アプリ名を付けない `migrate` は、`snippets` だけでなく `admin`、`auth`、`contenttypes`、`sessions` の未適用分もまとめて適用します。`migrate snippets` のみだとこれらのテーブルが作られず、`runserver` 起動時に未適用マイグレーションの警告が出ます。
 
 `0001_initial.py` が存在しない場合だけ、次のコマンドを実行します。
 
 ```bash
 python manage.py makemigrations snippets
-python manage.py migrate snippets
+python manage.py migrate
 ```
 
 ## ステップ 1-4: Serializer クラスを作る
@@ -348,6 +350,8 @@ urlpatterns = [
 ]
 ```
 
+`snippets/urls.py` は、パスとビューを結び付けるファイルです。`tutorial/urls.py` の内容ではありません。`include("snippets.urls")` をこのファイルに書くと、自分自身を取り込む自己参照になってしまいます。すでに `snippets/urls.py` がある場合も、中身が上記と一致しているか確認してください。
+
 最後に、`tutorial/tutorial/urls.py` の `urlpatterns` を、次のものにしてください。
 
 ```python
@@ -358,13 +362,18 @@ urlpatterns = [
 ]
 ```
 
+`tutorial/urls.py` は、プロジェクト全体の入口です。ルート `path("", ...)` から `snippets.urls` を取り込むだけの、薄い転送の役割しかありません。2 つのファイルは対になって初めて `/snippets/` が有効になります。片方だけを直しても、もう片方が元のままでは一覧も個別の表示も `404` になります。`tutorial/urls.py` だけを直して `snippets/urls.py` に `include("snippets.urls")` が残っていると、`RecursionError` になります。
+
 ### 確認
 
-次のコマンドが成功すれば、このステップは終わりです。
+`python manage.py check` だけでは、URL の取り付け忘れや 2 つのファイルの取り違えを検出できません。次のコマンドで、パスがビューに解決されることを確認してください。
 
 ```bash
 python manage.py check
+python manage.py shell -c "from django.urls import resolve; print('LIST:', resolve('/snippets/')); print('DETAIL:', resolve('/snippets/1/'))"
 ```
+
+`snippets.views.snippet_list` と `snippets.views.snippet_detail` が表示されれば、このステップは終わりです。`Resolver404` が出たら、少なくとも一方のファイルが手順書どおりになっていません。`RecursionError` が出たら、`snippets/urls.py` に `include("snippets.urls")` が入っています。
 
 この段階では、`/admin/` への URL が消えます。公式ページの手順どおりで、後のステップで戻すことはありません。
 
@@ -406,6 +415,8 @@ http GET http://127.0.0.1:8000/snippets/2/ --unsorted
 ```
 
 `200 OK` と、1 件分のデータが表示されれば、このページは終わりです。サーバーは `Ctrl+C` で停止します。
+
+`404` と HTML が返ってきたら、認証の問題ではありません。この段階のビューには認証や権限のチェックがありません（認証はステップ 4-5 で入ります）。認証の失敗は `401` や `403` になり、未認証でも `GET` は `200` になります。`404` の HTML は、URL が登録されていない、つまりステップ 1-7 の 2 つのファイルのどちらかが手順書どおりになっていないことを示します。まずステップ 1-7 の確認コマンドで解決されるか確かめ、2 つのファイルの中身を上記と照合してください。個別の表示だけが `404` で一覧が `200` の場合は、指定した `id` のスニペットが保存されていない可能性があります。
 
 ## ステップ 1-9: ここまでの状態を確認する
 
