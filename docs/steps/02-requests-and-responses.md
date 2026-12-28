@@ -6,6 +6,8 @@
 
 ## ステップ 2-1: Request と Response と状態コードを理解する
 
+公式ページのセクション: [Request objects](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#request-objects), [Response objects](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#response-objects), [Status codes](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#status-codes), [Wrapping API views](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#wrapping-api-views)
+
 ### 目的
 
 ページ 2 で使う 3 つの考え方を確認します。コードの変更はありません。
@@ -19,6 +21,8 @@
 ページ 1 の `snippet_list` と `snippet_detail` が、JSON を受け取るために `JSONParser` を使っていることを思い出してください。次のステップでは、この部分が `request.data` に置き換わります。
 
 ## ステップ 2-2: ビューを @api_view で書き換える
+
+公式ページのセクション: [Pulling it all together](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#pulling-it-all-together)
 
 ### 目的
 
@@ -90,6 +94,8 @@ python manage.py check
 
 ## ステップ 2-3: URL に形式の指定を付けられるようにする
 
+公式ページのセクション: [Adding optional format suffixes to our URLs](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#adding-optional-format-suffixes-to-our-urls)
+
 ### 目的
 
 応答の形式を URL の末尾に書けるようにします。たとえば `/snippets.json` と書けば、JSON が返ります。
@@ -127,6 +133,8 @@ python manage.py check
 ```
 
 ## ステップ 2-4: 形式の指定とブラウザ表示を確認する
+
+公式ページのセクション: [How's it looking?](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#hows-it-looking), [Browsability](https://www.django-rest-framework.org/tutorial/2-requests-and-responses/#browsability)
 
 ### 目的
 

@@ -6,6 +6,8 @@
 
 ## ステップ 5-1: API の入口を作る
 
+公式ページのセクション: [Creating an endpoint for the root of our API](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/#creating-an-endpoint-for-the-root-of-our-api)
+
 ### 目的
 
 `/snippets/` と `/users/` の一覧へのリンクを返す、API の入口を作ります。
@@ -41,6 +43,8 @@ python manage.py check
 ```
 
 ## ステップ 5-2: ハイライト済み HTML を表示するエンドポイントを作る
+
+公式ページのセクション: [Creating an endpoint for the highlighted snippets](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/#creating-an-endpoint-for-the-highlighted-snippets)
 
 ### 目的
 
@@ -139,6 +143,8 @@ python manage.py check
 
 ## ステップ 5-3: シリアライザーをハイパーリンクを使う形に変える
 
+公式ページのセクション: [Hyperlinking our API](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/#hyperlinking-our-api)
+
 ### 目的
 
 シリアライザーを `HyperlinkedModelSerializer` に変え、関係を URL で表します。あわせて、ハイライト済み HTML へのリンクを `highlight` フィールドとして出します。
@@ -199,6 +205,8 @@ python manage.py check
 
 ## ステップ 5-4: URL パターンに名前を付ける
 
+公式ページのセクション: [Making sure our URL patterns are named](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/#making-sure-our-url-patterns-are-named)
+
 ### 目的
 
 ハイパーリンクを作るために、すべての URL パターンに名前を付けます。
@@ -248,6 +256,8 @@ python manage.py check
 
 ## ステップ 5-5: 一覧をページ分けする
 
+公式ページのセクション: [Adding pagination](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/#adding-pagination)
+
 ### 目的
 
 一覧が多くなっても、一度にすべて返さないようにします。1 ページあたり 10 件に分けます。
@@ -272,6 +282,8 @@ python manage.py check
 ```
 
 ## ステップ 5-6: ブラウザでリンクをたどる
+
+公式ページのセクション: [Browsing the API](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/#browsing-the-api)
 
 ### 目的
 

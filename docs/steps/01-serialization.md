@@ -8,6 +8,8 @@
 
 ## ステップ 1-1: 仮想環境と必要なパッケージを確認する
 
+公式ページのセクション: [Setting up a new environment](https://www.django-rest-framework.org/tutorial/1-serialization/#setting-up-a-new-environment)
+
 ### 目的
 
 作業に使う Python とパッケージが、仮想環境 `.venv` に入っていることを確認します。
@@ -28,6 +30,8 @@ python -m pip list
 
 ## ステップ 1-2: プロジェクトとアプリを確認する
 
+公式ページのセクション: [Getting started](https://www.django-rest-framework.org/tutorial/1-serialization/#getting-started)
+
 ### 目的
 
 プロジェクト `tutorial` とアプリ `snippets` が作られ、`INSTALLED_APPS` に登録されていることを確認します。
@@ -47,6 +51,8 @@ INSTALLED_APPS = [
 公式ページの `django-admin startproject tutorial` と `python manage.py startapp snippets` は、すでにこのリポジトリで済んでいます。もう一度実行する必要はありません。
 
 ## ステップ 1-3: Snippet モデルを確認する
+
+公式ページのセクション: [Creating a model to work with](https://www.django-rest-framework.org/tutorial/1-serialization/#creating-a-model-to-work-with)
 
 ### 目的
 
@@ -94,6 +100,8 @@ python manage.py migrate snippets
 ```
 
 ## ステップ 1-4: Serializer クラスを作る
+
+公式ページのセクション: [Creating a Serializer class](https://www.django-rest-framework.org/tutorial/1-serialization/#creating-a-serializer-class)
 
 ### 目的
 
@@ -143,6 +151,8 @@ python manage.py check
 ```
 
 ## ステップ 1-5: シェルでシリアライザーを試す
+
+公式ページのセクション: [Working with Serializers](https://www.django-rest-framework.org/tutorial/1-serialization/#working-with-serializers)
 
 ### 目的
 
@@ -213,6 +223,8 @@ True
 
 ## ステップ 1-6: ModelSerializer に書き換える
 
+公式ページのセクション: [Using ModelSerializers](https://www.django-rest-framework.org/tutorial/1-serialization/#using-modelserializers)
+
 ### 目的
 
 `Serializer` で手書きしていた内容を、モデルから自動で決まる `ModelSerializer` に置き換えます。`create()` と `update()` も自動で用意されます。
@@ -255,6 +267,8 @@ python manage.py shell
 この変更が、開始地点の未コミットの変更と一致します。`git status` で `tutorial/snippets/serializers.py` が変更として表示されれば、ステップ 1-6 は終わっています。
 
 ## ステップ 1-7: 通常の Django ビューで API を作る
+
+公式ページのセクション: [Writing regular Django views using our Serializer](https://www.django-rest-framework.org/tutorial/1-serialization/#writing-regular-django-views-using-our-serializer)
 
 ### 目的
 
@@ -356,6 +370,8 @@ python manage.py check
 
 ## ステップ 1-8: 最初の API を動かして確認する
 
+公式ページのセクション: [Testing our first attempt at a Web API](https://www.django-rest-framework.org/tutorial/1-serialization/#testing-our-first-attempt-at-a-web-api)
+
 ### 目的
 
 開発用サーバーを起動し、コマンドラインからスニペットの一覧と個別の表示を確認します。
@@ -392,6 +408,8 @@ http GET http://127.0.0.1:8000/snippets/2/ --unsorted
 `200 OK` と、1 件分のデータが表示されれば、このページは終わりです。サーバーは `Ctrl+C` で停止します。
 
 ## ステップ 1-9: ここまでの状態を確認する
+
+公式ページのセクション: [Where are we now](https://www.django-rest-framework.org/tutorial/1-serialization/#where-are-we-now)
 
 ### 確認
 

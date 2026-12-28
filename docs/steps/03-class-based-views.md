@@ -6,6 +6,8 @@
 
 ## ステップ 3-1: APIView でクラス型ビューに書き換える
 
+公式ページのセクション: [Rewriting our API using class-based views](https://www.django-rest-framework.org/tutorial/3-class-based-views/#rewriting-our-api-using-class-based-views)
+
 ### 目的
 
 `snippet_list` と `snippet_detail` を、`APIView` を継承した `SnippetList` と `SnippetDetail` に置き換えます。HTTP メソッドごとに `get`、`post`、`put`、`delete` を分けます。
@@ -99,6 +101,8 @@ python manage.py runserver
 
 ## ステップ 3-2: ミックスインを使って共通の処理を組み合わせる
 
+公式ページのセクション: [Using mixins](https://www.django-rest-framework.org/tutorial/3-class-based-views/#using-mixins)
+
 ### 目的
 
 一覧の取得や作成のような共通の処理を、ミックスインから取り寄せて組み合わせます。`GenericAPIView` が基本の処理を担い、ミックスインが `list`、`create`、`retrieve`、`update`、`destroy` のような操作を提供します。
@@ -155,6 +159,8 @@ python manage.py check
 ```
 
 ## ステップ 3-3: 汎用ビューでコードを減らす
+
+公式ページのセクション: [Using generic class-based views](https://www.django-rest-framework.org/tutorial/3-class-based-views/#using-generic-class-based-views)
 
 ### 目的
 

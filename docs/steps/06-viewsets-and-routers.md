@@ -6,6 +6,8 @@
 
 ## ステップ 6-1: ビューを ViewSet に書き換える
 
+公式ページのセクション: [Refactoring to use ViewSets](https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/#refactoring-to-use-viewsets)
+
 ### 目的
 
 `UserList` と `UserDetail` を `UserViewSet` に、`SnippetList`、`SnippetDetail`、`SnippetHighlight` を `SnippetViewSet` にまとめます。`api_root` はまだ残します。ルーターを使う次のステップで削除します。
@@ -79,6 +81,8 @@ python manage.py check
 
 ## ステップ 6-2: ViewSet を URL に明示的に結び付ける
 
+公式ページのセクション: [Binding ViewSets to URLs explicitly](https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/#binding-viewsets-to-urls-explicitly)
+
 ### 目的
 
 ViewSet を HTTP メソッドに結び付けて、通常のビューとして使う方法を確認します。次のステップで、ルーターに任せます。
@@ -127,6 +131,8 @@ python manage.py runserver
 ```
 
 ## ステップ 6-3: ルーターに URL を任せる
+
+公式ページのセクション: [Using Routers](https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/#using-routers)
 
 ### 目的
 
@@ -208,6 +214,8 @@ python manage.py runserver
 ブラウザで `http://127.0.0.1:8000/` を開くと、ルーターが作った入口が表示されます。`/snippets/` と `/users/` と、`/snippets/<id>/highlight/` が使えれば、このステップは終わりです。
 
 ## ステップ 6-4: 終了地点 71c53d2 と照合する
+
+公式ページのセクション: [Trade-offs between views vs ViewSets](https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/#trade-offs-between-views-vs-viewsets)（この節はコードの変更がなく、確認だけのステップです）
 
 ### 目的
 

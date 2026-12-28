@@ -13,7 +13,7 @@
 | 5 | [05-relationships-and-hyperlinked-apis.md](05-relationships-and-hyperlinked-apis.md) | [Tutorial 5: Relationships & Hyperlinked APIs](https://www.django-rest-framework.org/tutorial/5-relationships-and-hyperlinked-apis/) |
 | 6 | [06-viewsets-and-routers.md](06-viewsets-and-routers.md) | [Tutorial 6: ViewSets & Routers](https://www.django-rest-framework.org/tutorial/6-viewsets-and-routers/) |
 
-各ファイルは、公式ページのセクション順にステップを分けています。ステップは 1 つずつ実行し、確認できたら次のステップに進んでください。
+各ファイルは、公式ページのセクション順にステップを分けています。各ステップの見出しの下には、対応する公式ページのセクションへのリンクを置いています。ステップは 1 つずつ実行し、確認できたら次のステップに進んでください。
 
 ## 開始地点
 

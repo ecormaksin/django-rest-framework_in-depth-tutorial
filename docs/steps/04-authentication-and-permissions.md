@@ -6,6 +6,8 @@
 
 ## ステップ 4-1: モデルに所有者とハイライト用の情報を追加する
 
+公式ページのセクション: [Adding information to our model](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#adding-information-to-our-model)
+
 ### 目的
 
 `Snippet` モデルに、作成したユーザーと、ハイライト済みの HTML を保存するフィールドを追加します。保存のたびにハイライト済み HTML を作り直す処理も追加します。
@@ -83,6 +85,8 @@ python manage.py createsuperuser
 
 ## ステップ 4-2: ユーザー用のエンドポイントを追加する
 
+公式ページのセクション: [Adding endpoints for our User models](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#adding-endpoints-for-our-user-models)
+
 ### 目的
 
 ユーザーの一覧と個別の表示を、読み取り専用のビューで提供します。ユーザーが持つスニペットは、主キーで表します。
@@ -141,6 +145,8 @@ python manage.py check
 
 ## ステップ 4-3: スニペットを作成したユーザーと紐づける
 
+公式ページのセクション: [Associating Snippets with Users](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#associating-snippets-with-users)
+
 ### 目的
 
 作成のときに、リクエストしたユーザーをスニペットの所有者として保存します。所有者は、送られてくるデータには含まれません。リクエストの情報から取ります。
@@ -163,6 +169,8 @@ python manage.py check
 ```
 
 ## ステップ 4-4: シリアライザーに所有者を出す
+
+公式ページのセクション: [Updating our serializer](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#updating-our-serializer)
 
 ### 目的
 
@@ -221,6 +229,8 @@ python manage.py check
 
 ## ステップ 4-5: 認証した利用者だけが変更できるようにする
 
+公式ページのセクション: [Adding required permissions to views](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#adding-required-permissions-to-views)
+
 ### 目的
 
 作成・更新・削除は認証した利用者だけにし、未ログインの利用者は読み取りだけにします。
@@ -249,6 +259,8 @@ python manage.py check
 
 ## ステップ 4-6: ブラウザ版 API にログインを追加する
 
+公式ページのセクション: [Adding login to the Browsable API](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#adding-login-to-the-browsable-api)
+
 ### 目的
 
 ブラウザで API を開いたときに、右上に「Login」が表示されるようにします。ログインすると、ブラウザからスニペットを作成できるようになります。
@@ -274,6 +286,8 @@ urlpatterns += [
 開発用サーバーを起動し、ブラウザで `http://127.0.0.1:8000/snippets/` を開きます。右上に「Login」が表示されれば成功です。ステップ 4-1 で作ったユーザーでログインし、スニペットを作成できることを確認してください。
 
 ## ステップ 4-7: 所有者だけが更新と削除できるようにする
+
+公式ページのセクション: [Object level permissions](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#object-level-permissions)
 
 ### 目的
 
@@ -361,6 +375,8 @@ python manage.py check
 ブラウザで自分が作ったスニペットの画面を開くと、PUT と DELETE が表示されます。別のユーザーでログインすると、表示されなくなります。
 
 ## ステップ 4-8: コマンドラインから認証して操作する
+
+公式ページのセクション: [Authenticating with the API](https://www.django-rest-framework.org/tutorial/4-authentication-and-permissions/#authenticating-with-the-api)
 
 ### 目的
 
