@@ -246,6 +246,8 @@ urlpatterns = format_suffix_patterns(
 - ハイライト: `snippet-highlight`
 - ユーザー: `user-detail`
 
+なお、この手動の名前付けはこの時点の都合で、保守性のため永続的に手動で書く必要はありません。次のページのステップ 6-3 では、ViewSet を `DefaultRouter` に登録するだけで、ルーターが `{basename}-list` と `{basename}-detail` と `@action` の `{basename}-{action}` を自動で生成します。例: `basename="snippet"` のとき、`snippet-list` と `snippet-detail` と `snippet-highlight` が作られます。したがって、通常の CRUD は ViewSet + ルーターに任せれば、エンドポイントが増えても `name=` を書き続ける必要はありません。手動で残るのは、ViewSet の外にある独自エンドポイントと、シリアライザ側の `view_name=` との対応です。
+
 ### 確認
 
 次のコマンドが成功すれば、このステップは終わりです。
