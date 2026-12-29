@@ -59,6 +59,7 @@ class Snippet(models.Model):
 ```
 
 次に、データベースを一度削除して作り直します。公式ページの手順どおりです。すでに保存したスニペットは消えます。
+`tutorial/` ディレクトリで実行してください。`rm -r snippets/migrations` のあとに `makemigrations` を実行すると、移行ファイルが作り直されます。
 
 ```bash
 rm -f db.sqlite3
@@ -66,8 +67,6 @@ rm -r snippets/migrations
 python manage.py makemigrations snippets
 python manage.py migrate
 ```
-
-`tutorial/` ディレクトリで実行してください。`rm -r snippets/migrations` のあとに `makemigrations` を実行すると、移行ファイルが作り直されます。
 
 ### 確認
 
