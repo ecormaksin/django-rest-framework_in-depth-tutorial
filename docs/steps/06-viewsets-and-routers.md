@@ -73,11 +73,13 @@ class UserViewSet(viewsets.ReadOnlyModelViewSet):
 
 ### 確認
 
-次のコマンドが成功すれば、このステップは終わりです。
+このステップだけでは `python manage.py check` は失敗します。`snippets/urls.py` がまだ `SnippetList` や `UserDetail` のような旧ビューを参照しているためです。次のようなエラーが出たら、`views.py` の書き換え自体は正しいので、戻さずに次のステップへ進んでください。
 
-```bash
-python manage.py check
+```text
+AttributeError: module 'snippets.views' has no attribute 'SnippetList'. Did you mean '.SnippetViewSet' instead of '.SnippetList'?
 ```
+
+`urls.py` を ViewSet に付け替えたステップ 6-2 の終わりで `python manage.py check` が成功すれば、このステップも終わりです。
 
 ## ステップ 6-2: ViewSet を URL に明示的に結び付ける
 
